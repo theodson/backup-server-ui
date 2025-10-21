@@ -53,7 +53,7 @@ class SourceResource extends Resource
 
                     Hidden::make('healthy')
                         ->required()
-                        ->default('2'),
+                        ->default(true),
 
                     TextInput::make('name')
                         ->hintAction(function () {
@@ -102,6 +102,7 @@ class SourceResource extends Resource
                         })
                         ->rules(['max:255', 'string'])
                         ->required()
+                        ->default(config('backup-server-ui.source.defaults.ssh_user'))
                         ->placeholder('Ssh User')
                         ->columnSpan([
                             'default' => 12,
@@ -121,6 +122,7 @@ class SourceResource extends Resource
                         ->rules(['numeric'])
                         ->required()
                         ->numeric()
+                        ->default(config('backup-server-ui.source.defaults.ssh_port'))
                         ->placeholder('Ssh Port')
                         ->columnSpan([
                             'default' => 12,
@@ -162,7 +164,8 @@ class SourceResource extends Resource
                             'default' => 12,
                             'md' => 12,
                             'lg' => 12,
-                        ]),
+                        ])
+                        ->default(config('backup-server-ui.source.defaults.cron-expression')),
 
                     Select::make('destination_id')
                         ->hintAction(function () {
@@ -227,6 +230,7 @@ class SourceResource extends Resource
                             }
                         })
                         ->nullable()
+                        ->default(config('backup-server-ui.source.defaults.includes'))
                         ->columnSpan([
                             'default' => 12,
                             'md' => 12,
@@ -243,6 +247,7 @@ class SourceResource extends Resource
                             }
                         })
                         ->nullable()
+                        ->default(config('backup-server-ui.source.defaults.excludes'))
                         ->columnSpan([
                             'default' => 12,
                             'md' => 12,
